@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="Kling 5.0 / Kling 5 MCP Server by BeatAPI" width="100%" />
+</p>
+
 # Kling 5.0 / Kling 5 API MCP Server — Claude, Cursor & Windsurf (by BeatAPI)
 
 [![CI](https://github.com/BeatAPI/kling-5-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/BeatAPI/kling-5-mcp/actions/workflows/ci.yml)
@@ -22,7 +26,7 @@ flowchart LR
   B -->|"Optional local media"| C["POST /v1/files"]
   C -->|"Public HTTPS URL"| B
   B -->|"Idempotency-Key + model=kling-v4"| D["POST /v1/videos/tasks"]
-  D -->|"task_id"| E["Poll GET /v1/tasks/{id}"]
+  D -->|"task_id"| E["Poll GET /v1/tasks/{id} or Webhook"]
   E -->|"succeeded"| F["MP4 Video URL + Usage Receipt"]
   E -->|"failed / moderated"| G["100% Automatic Refund"]
 ```
@@ -113,6 +117,22 @@ docker run --rm -p 8000:8000 -e MCP_TRANSPORT=http -e BEATAPI_API_KEY="$BEATAPI_
 - *"Generate a 5-second 720p 16:9 video of a ceramicist shaping wet clay in warm morning studio light using `kling5_text_to_video`."*
 - *"Upload `./keyframe.png` with `kling5_upload_file`, then animate it into a cinematic 5-second dolly-in shot via `kling5_image_to_video`."*
 - *"Poll task `tsk_12345` with `kling5_get_task` (`wait_until_done: true`) and return the final MP4 URL."*
+
+## Production Prompt & Workflow Cookbook (Kling v4 / Kling 5 Watchlist)
+
+Live `kling-v4` stands out for **physical motion realism**, **up to 10 keyframe references**, and **bundled native audio**:
+
+### Recipe 1: Multi-Keyframe Storyboard Continuity
+- Supply sequential keyframe URLs via `images` (up to 10) and describe the camera arc between beats:
+  > *"Smooth crane movement transitioning from the wide harbor establishing keyframe into a tight portrait of the captain stepping onto the wet deck, authentic gull cries and harbor bell."*
+- **Critical Contract Rule:** When passing `images` to `kling-v4`, **omit `aspect_ratio`** (the gateway derives framing from the input image; our clients strip it automatically so you never hit HTTP 422).
+
+### Recipe 2: Subject + Voice Anchoring (`@image_1`, `@video_1`, `@voice_1`)
+- Kling v4 uses underscore citation tags (`@image_1`, `@video_1`, `@voice_1`) rather than unseparated indices:
+  > *"Keep the chef from `@image_1` plating pasta in a warm trattoria kitchen, matching the handheld push-in of `@video_1` and spoken cadence of `@voice_1`."*
+
+### Recipe 3: Flash-First Rapid Prototyping
+- Draft motion timing at `kling-v4-flash` 720p (**$0.0799/sec**, nearly half the cost of standard `kling-v4` 720p at `$0.15/sec`), then upgrade hero clips to `kling-v4` 1080p.
 
 ## Raw BeatAPI REST Equivalent
 
