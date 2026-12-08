@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "kling-5": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:BeatAPI/kling-5-mcp"
+      ],
+      "env": {
+        "BEATAPI_API_KEY": "sk-your-beatapi-key"
+      }
+    }
+  }
+}
