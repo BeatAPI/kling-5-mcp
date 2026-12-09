@@ -1,6 +1,6 @@
 {
   "name": "@beatapi/kling-5-mcp",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "BeatAPI MCP server for Kling 5: Kling 5 watchlist integration running today on BeatAPI live Kling v4 & v4 Flash (3–30s 1080p video, up to 10 keyframes, native audio).",
   "type": "module",
   "main": "dist/index.js",
@@ -63,5 +63,9 @@
     "@types/node": "^22.15.0",
     "tsx": "^4.19.3",
     "typescript": "^5.8.2"
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "mcpName": "io.github.BeatAPI/kling-5-mcp"
 }

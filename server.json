@@ -1,25 +1,24 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.beatapi/kling-5-mcp",
+  "name": "io.github.BeatAPI/kling-5-mcp",
   "description": "Kling 5 watchlist integration running today on BeatAPI live Kling v4 & v4 Flash (3–30s 1080p video, up to 10 keyframes, native audio).",
-  "status": "active",
   "repository": {
     "url": "https://github.com/BeatAPI/kling-5-mcp",
     "source": "github"
   },
-  "version": "1.1.0",
+  "version": "1.2.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@beatapi/kling-5-mcp",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "BEATAPI_API_KEY",
-          "description": "BeatAPI Bearer key from https://beatapi.io/dashboard/api-keys",
+          "description": "BeatAPI Bearer key from https://beatapi.io/dashboard/apikeys",
           "isRequired": true,
           "isSecret": true
         },
