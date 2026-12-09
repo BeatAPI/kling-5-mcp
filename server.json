@@ -1,32 +1,36 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.BeatAPI/kling-5-mcp",
+  "title": "Kling 5 & v4 Video MCP — BeatAPI",
   "description": "Kling 5 MCP on BeatAPI: live Kling v4 & Flash (3-30s 1080p, 10 keyframes, native audio).",
+  "websiteUrl": "https://beatapi.io/kling-v4-api",
+  "icons": [
+    {
+      "src": "https://beatapi.io/logo-light.png",
+      "mimeType": "image/png",
+      "theme": "light"
+    },
+    {
+      "src": "https://beatapi.io/logo-dark.png",
+      "mimeType": "image/png",
+      "theme": "dark"
+    }
+  ],
   "repository": {
     "url": "https://github.com/BeatAPI/kling-5-mcp",
     "source": "github"
   },
   "version": "1.2.0",
-  "packages": [
+  "remotes": [
     {
-      "registryType": "npm",
-      "identifier": "@beatapi/kling-5-mcp",
-      "version": "1.2.0",
-      "transport": {
-        "type": "stdio"
-      },
-      "environmentVariables": [
+      "type": "streamable-http",
+      "url": "https://beatapi.io/mcp",
+      "headers": [
         {
-          "name": "BEATAPI_API_KEY",
-          "description": "BeatAPI Bearer key from https://beatapi.io/dashboard/apikeys",
+          "name": "Authorization",
+          "description": "Bearer <BEATAPI_API_KEY> from https://beatapi.io/dashboard/apikeys",
           "isRequired": true,
           "isSecret": true
-        },
-        {
-          "name": "BEATAPI_MODEL",
-          "description": "Optional model ID override (defaults to kling-v4)",
-          "isRequired": false,
-          "isSecret": false
         }
       ]
     }
